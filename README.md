@@ -14,6 +14,15 @@
 
 ---
 
+## Tampilan
+
+<p align="center">
+  <img src="docs/screenshots/project-tracker-1.webp" width="100%" alt="Project Tracker" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/project-tracker-2.webp" width="49%" alt="Project Tracker" />
+</p>
+
 ## 🎯 Tentang Project
 
 Punya beberapa project yang udah di-deploy? Sering kepikiran **ide fitur baru** atau nemu **bug** secara spontan, tapi gak langsung dikerjain — terus idenya **hilang** karena gak dicatat? 😩
