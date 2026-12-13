@@ -1,20 +1,12 @@
-<div align="center">
+**English** | [Bahasa Indonesia](README.id.md)
 
-# 📌 Project Tracker
+# Project Tracker
 
-### *Inbox cepat buat nampung ide fitur & bug per project — biar gak ada ide yang hilang* 💡
+Project Tracker is an Android app that works as a quick inbox for feature ideas and bugs, grouped by project. Each project holds a list of tasks, which are free-form notes with only two states, active or done. The goal is to write an idea down the moment it appears, so it is not forgotten before it can be worked on.
 
-[![Flutter](https://img.shields.io/badge/Flutter-3.44-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.12-0175C2?logo=dart&logoColor=white)](https://dart.dev)
-[![SQLite](https://img.shields.io/badge/SQLite-sqflite-003B57?logo=sqlite&logoColor=white)](https://pub.dev/packages/sqflite)
-[![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)](#)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](#-lisensi)
+It is a personal utility app built with Flutter. All data is stored on the device in SQLite, so it needs no account and no internet connection.
 
-</div>
-
----
-
-## Tampilan
+## Screenshots
 
 <p align="center">
   <img src="docs/screenshots/project-tracker-1.webp" width="100%" alt="Project Tracker" />
@@ -23,171 +15,74 @@
   <img src="docs/screenshots/project-tracker-2.webp" width="49%" alt="Project Tracker" />
 </p>
 
-## 🎯 Tentang Project
+## Features
 
-Punya beberapa project yang udah di-deploy? Sering kepikiran **ide fitur baru** atau nemu **bug** secara spontan, tapi gak langsung dikerjain — terus idenya **hilang** karena gak dicatat? 😩
+- Dashboard with one expandable card per project and a badge showing the number of active tasks.
+- Add, edit, delete, and complete tasks. Every delete or complete action asks for confirmation.
+- Global quick-add form ("Tambah List Tugas") with a dropdown to pick the project.
+- History page listing completed tasks, grouped per project, with the option to delete them.
+- Rename and delete projects from the overflow menu.
+- Project names are converted to Title Case automatically.
+- Minimal dark theme with a teal accent.
+- Settings page with a delete-all-data action and a support page that shows a QRIS code, which can be saved to the gallery.
 
-**Project Tracker** hadir sebagai *"inbox" cepat* buat nampung ide/bug per project. Catat sekali, eksekusi nanti. Simpel, gelap, anti-ribet — dibuka sekilas, langsung catat. ⚡
+## Tech stack
 
-> 🗂️ Setiap **project** punya kumpulan **task** (catatan bebas: ide fitur / bug). Task cuma punya 2 status: **aktif** atau **selesai**. Gak ribet.
+- Flutter (Dart SDK ^3.12.2)
+- SQLite through [`sqflite`](https://pub.dev/packages/sqflite)
+- [`gal`](https://pub.dev/packages/gal) to save the QRIS image to the gallery
+- [`flutter_launcher_icons`](https://pub.dev/packages/flutter_launcher_icons) to generate the app icon
+- State is handled with plain `setState`, on purpose, to keep the app simple
 
----
+## How it works
 
-## ✨ Fitur
+The app has two bottom-navigation tabs, Dashboard and History. Settings opens as a separate screen from the dashboard. `DatabaseHelper` opens a local SQLite database (schema version 1) with foreign keys enabled, so deleting a project also deletes its tasks.
 
-| | Fitur | Keterangan |
-|:---:|---|---|
-| 📋 | **Dashboard** | Daftar project bentuk *expandable card* + badge jumlah task aktif |
-| ➕ | **CRUD Task** | Tambah, edit, hapus, & tandai selesai — semua dengan konfirmasi |
-| ⚡ | **Tambah Cepat** | Form global "Tambah List Tugas" dengan dropdown pilih project |
-| 🗃️ | **Riwayat** | Arsip task selesai, dikelompokkan per project, bisa dihapus |
-| ✏️ | **Kelola Project** | Ubah nama & hapus project (lewat menu ⋮) |
-| 🔠 | **Auto Title Case** | `"project ini"` → `"Project Ini"` otomatis |
-| 🌙 | **Dark Theme** | Tema gelap minimalis dengan aksen *teal* |
-| 💾 | **Offline 100%** | Data tersimpan lokal via SQLite — tanpa akun, tanpa internet |
-| ☕ | **Buy Me a Coffee** | Halaman dukungan dengan QRIS (bisa disimpan ke galeri) |
+Database schema:
 
----
+| Table | Columns |
+|---|---|
+| `projects` | `id` (integer, primary key), `name`, `created_at` |
+| `tasks` | `id` (integer, primary key), `project_id` (foreign key to `projects`, `ON DELETE CASCADE`), `content`, `is_done` (0 = active, 1 = done), `created_at`, `completed_at` (nullable) |
 
-## 🛠️ Tech Stack
-
-- **Framework:** Flutter (Dart)
-- **Database:** SQLite via [`sqflite`](https://pub.dev/packages/sqflite)
-- **Simpan ke galeri:** [`gal`](https://pub.dev/packages/gal)
-- **App icon:** [`flutter_launcher_icons`](https://pub.dev/packages/flutter_launcher_icons)
-- **State management:** `setState` (sengaja simpel — utility app pribadi)
-
----
-
-## 🎨 Palet Warna
-
-| Elemen | Warna | |
-|---|---|:---:|
-| Background | `#14181A` | ⬛ |
-| Surface / Card | `#1A2022` | ⬛ |
-| Aksen (teal) | `#5DCAA5` | 🟩 |
-| Teks Primer | `#F1F3F2` | ⬜ |
-
----
-
-## 🗂️ Struktur Project
+## Project structure
 
 ```
 lib/
-├── main.dart              # Entry point + setup tema & system UI
-├── theme/                 # Palet warna & ThemeData
-│   ├── app_colors.dart
-│   └── app_theme.dart
-├── models/                # Model data (Project, Task)
-│   ├── project.dart
-│   └── task.dart
-├── db/                    # Database helper SQLite
-│   └── database_helper.dart
-├── screens/               # Halaman utama
-│   ├── main_shell.dart    # Bottom navigation
-│   ├── dashboard_screen.dart
-│   ├── history_screen.dart
-│   └── settings_screen.dart
-├── widgets/               # Komponen reusable
-│   ├── project_card.dart
-│   ├── task_item.dart
-│   ├── add_task_sheet.dart
-│   └── input_dialog.dart
-└── utils/
-    └── text_format.dart   # Helper Title Case
+├── main.dart          # entry point, theme and system UI setup
+├── db/                # SQLite helper (DatabaseHelper)
+├── models/            # Project and Task models
+├── screens/           # main shell (bottom navigation), dashboard, history, settings
+├── theme/             # color palette and ThemeData
+├── utils/             # Title Case helper
+└── widgets/           # project card, task item, add-task sheet, input dialog
 ```
 
----
+## Getting started
 
-## 🚀 Cara Menjalankan
-
-**Prasyarat:** [Flutter SDK](https://docs.flutter.dev/get-started/install) sudah terpasang.
+Prerequisite: the [Flutter SDK](https://docs.flutter.dev/get-started/install), plus an Android emulator or a physical device.
 
 ```bash
-# 1. Clone repo
-git clone <url-repo-kamu>
-cd ProjectTrackerApp
-
-# 2. Install dependencies
+git clone https://github.com/dimxdev/Project-Tracker-App.git
+cd Project-Tracker-App
 flutter pub get
-
-# 3. Jalankan (emulator / HP harus nyala)
 flutter run
 ```
 
-### 📦 Build APK
+Build a release APK:
 
 ```bash
 flutter build apk --release
 ```
 
-Hasilnya ada di:
-```
-build/app/outputs/flutter-apk/app-release.apk
-```
+The APK is written to `build/app/outputs/flutter-apk/app-release.apk`.
 
-Tinggal transfer ke HP & install manual (izinkan *"install dari sumber tidak dikenal"*). 📲
+Optional: to regenerate the launcher icon, place a 1024x1024 image at `assets/icon/app_icon.png` and run `dart run flutter_launcher_icons`. The support page loads its QR image from `assets/images/qris.png`, so add your own image at that path if you want the QRIS feature to work.
 
-### 🖼️ Ganti App Icon (opsional)
+## Context
 
-```bash
-# Taruh gambar 1024x1024 di assets/icon/app_icon.png, lalu:
-dart run flutter_launcher_icons
-```
+Personal project, built to solve a real problem: keeping track of feature ideas and bugs across several deployed projects.
 
----
+## License
 
-## 🗄️ Struktur Database
-
-**`projects`**
-| Kolom | Tipe | Keterangan |
-|---|---|---|
-| id | INTEGER PK | Auto increment |
-| name | TEXT | Nama project |
-| created_at | TEXT | Waktu dibuat |
-
-**`tasks`**
-| Kolom | Tipe | Keterangan |
-|---|---|---|
-| id | INTEGER PK | Auto increment |
-| project_id | INTEGER FK | Relasi ke `projects.id` (ON DELETE CASCADE) |
-| content | TEXT | Isi catatan (ide/bug) |
-| is_done | INTEGER | 0 = aktif, 1 = selesai |
-| created_at | TEXT | Waktu dibuat |
-| completed_at | TEXT | Waktu selesai (nullable) |
-
----
-
-## 🗺️ Roadmap
-
-- [x] CRUD project & task
-- [x] Riwayat task selesai
-- [x] Dark theme + bottom navigation
-- [x] Hapus semua data & Buy me a coffee (QRIS)
-- [x] Custom app icon
-- [ ] 🔍 Search / filter project
-- [ ] 🎨 Icon / warna custom per project
-- [ ] ☁️ Backup / restore data
-
----
-
-## ☕ Dukung Developer
-
-Kalau app ini bermanfaat, boleh banget traktir kopi lewat QRIS di dalam app (menu **Settings → Buy me a coffee**). Makasih! 🙏
-
----
-
-## 📄 Lisensi
-
-Project ini dirilis di bawah lisensi **MIT** — bebas dipakai & dimodifikasi.
-
----
-
-<div align="center">
-
-Dibuat dengan ❤️ & ☕ menggunakan Flutter
-
-⭐ *Star repo ini kalau bermanfaat!*
-
-</div>
-# Project-Tracker-App
+MIT. See [LICENSE](LICENSE).
